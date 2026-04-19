@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: karat-interview-prep
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+payments:
+  supported-currencies:
+    - USD
+    - EUR
+  max-batch-size: 25
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
