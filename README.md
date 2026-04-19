@@ -108,6 +108,7 @@ The `core` package contains runnable classes with `main` methods:
 - `ExceptionTranslationExample`: translates low-level failures into service-level exceptions.
 - `TryWithResourcesExample`: closes stream resources reliably.
 - `RaceConditionDemo`: demonstrates why shared mutable state needs protection.
+- `GatewayThrottlingSolution`: solves per-domain gateway throttling with independent 5-second and 30-second windows.
 
 ## Spring Boot Examples
 
