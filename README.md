@@ -4,25 +4,31 @@ This repo is a practical interview-prep project for senior backend Java roles in
 
 It is intentionally not a LeetCode repository. The examples focus on everyday backend work: joining request data, preventing duplicate side effects, validating batches, structuring Spring services, testing business rules, translating exceptions, and thinking about async events and retry safety.
 
-## Proposed Project Structure
+## Project Structure
 
 ```text
 pom.xml
-src/main/java/com/gstarnet/karatprep/
-  KaratInterviewPrepApplication.java
-  core/                 Runnable Java 21 examples with main methods
-  spring/               Small Spring Boot payments/order service
-    config/
-    customer/
-    events/
-    order/
-    payment/
-    shared/
-  karatstyle/           Focused practical exercises and solutions
-src/test/java/com/gstarnet/karatprep/
-  core/
-  spring/
-  karatstyle/
+core-java/
+  pom.xml
+  src/main/java/com/gstarnet/karatprep/
+    core/               Runnable Java 21 examples with main methods
+    data/               Small shared plain-Java data records
+    karatstyle/         Focused practical exercises and solutions
+  src/test/java/com/gstarnet/karatprep/
+    core/
+    karatstyle/
+spring-boot/
+  pom.xml
+  src/main/java/com/gstarnet/karatprep/
+    KaratInterviewPrepApplication.java
+    spring/             Small Spring Boot payments/order service
+      config/
+      customer/
+      events/
+      order/
+      payment/
+      shared/
+  src/test/java/com/gstarnet/karatprep/spring/
 ```
 
 ## Most Likely Interview Focus
@@ -46,16 +52,37 @@ src/test/java/com/gstarnet/karatprep/
 
 ## Commands
 
+Both Maven modules target Java 21 with `-Xlint:all` enabled. They also include the interview-platform libraries listed for the next environment:
+
+- default JDK through Java 21.
+- Guava.
+- Apache Commons Lang.
+- JUnit4 for platform-style tests, while the existing project tests remain on JUnit Jupiter.
+
+Each module also has a default-package `public class Solution` with `public static void main(String[] args)` for environments that expect that exact entry point.
+
 Run all tests:
 
 ```bash
 mvn test
 ```
 
+Run only the Core Java module:
+
+```bash
+mvn -pl core-java test
+```
+
+Run only the Spring Boot module:
+
+```bash
+mvn -pl spring-boot test
+```
+
 Run the Spring Boot app:
 
 ```bash
-mvn spring-boot:run
+mvn -pl spring-boot spring-boot:run
 ```
 
 Open Swagger UI:

@@ -3,12 +3,16 @@ package com.gstarnet.karatprep.core;
 public class ExceptionTranslationExample {
 
     static final class GatewayTimeoutException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
         GatewayTimeoutException(String message) {
             super(message);
         }
     }
 
     static final class PaymentAuthorizationException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
         PaymentAuthorizationException(String message, Throwable cause) {
             super(message, cause);
         }
